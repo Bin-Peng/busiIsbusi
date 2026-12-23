@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ode://schemas/candidate.schema.json",
+  "title": "ODE Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_id",
+    "run_id",
+    "title",
+    "problem_summary",
+    "status",
+    "cluster_key",
+    "keywords",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "candidate_id": { "type": "string", "minLength": 2 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 2 },
+    "problem_summary": { "type": "string", "minLength": 2 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DISCOVERED",
+        "VALIDATING",
+        "REVIEW_PENDING",
+        "DECIDED",
+        "WAIT_APPROVAL",
+        "APPROVED",
+        "MVP_VALIDATION",
+        "CLOSED",
+        "REJECTED",
+        "PAUSED",
+        "BLOCKED"
+      ]
+    },
+    "cluster_key": { "type": "string", "minLength": 1 },
+    "keywords": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string", "minLength": 10 },
+    "updated_at": { "type": "string", "minLength": 10 },
+    "score": { "type": ["object", "null"] },
+    "decision": { "type": ["object", "null"] },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}
+

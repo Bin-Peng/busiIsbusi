@@ -1,0 +1,21 @@
+{
+  "description": "Run-specific overrides example. Only values you set here override ode/config/default.json.",
+  "thresholds": {
+    "go_score": 75,
+    "validate_score": 55,
+    "max_followup_rounds_per_candidate": 2,
+    "max_retries_per_task": 2,
+    "max_concurrency": 3,
+    "task_timeout_seconds": 1200,
+    "run_timeout_seconds": 7200,
+    "natural_language_reason_for_change": "example: tighter follow-up rounds for a quick trial"
+  },
+  "budget": {
+    "max_tasks": 40,
+    "max_tool_calls": 300,
+    "max_tokens": 300000,
+    "max_cost_usd": 2.0,
+    "reserve_for_review": 2
+  }
+}
+

@@ -1,0 +1,20 @@
+{
+  "domain": "pet-bakery-example",
+  "title": "自定义主题示例：宠物烘焙",
+  "description": "示例主题，仅用于演示如何切换领域；不代表调研结论。",
+  "keywords": [
+    {
+      "id": "P1",
+      "candidate_id": "P1",
+      "title": "宠物生日蛋糕预约",
+      "problem_summary": "宠物主找不到可预约、可配送的宠物蛋糕。",
+      "keywords": ["宠物蛋糕", "宠物生日"],
+      "query_templates": ["宠物蛋糕 哪里买", "宠物生日蛋糕 预约"]
+    }
+  ],
+  "negative_keywords": ["免费领"],
+  "notes": [
+    "示例配置：将本文件复制为 ode/config/domains/<name>.json 后，以 --domain <name> 使用。"
+  ]
+}
+

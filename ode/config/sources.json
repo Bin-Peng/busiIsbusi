@@ -1,0 +1,91 @@
+{
+  "sources": [
+    {
+      "id": "xhs_search_round1",
+      "kind": "xiaohongshu_search",
+      "path": "/tmp/xhs_search.json",
+      "required": true,
+      "captured_at": "2026-12-19T19:20:00+08:00",
+      "collection_method": "ego-browser logged-in read-only search DOM (archived snapshot)",
+      "access_scope": "public_logged_in_read_only",
+      "description": "Round 1 小红书 search: 8 keyword groups, 206 cards, 192 unique note ids."
+    },
+    {
+      "id": "xhs_comments_round1",
+      "kind": "xiaohongshu_comments",
+      "path": "/tmp/xhs_comments.json",
+      "required": true,
+      "captured_at": "2026-12-19T19:20:00+08:00",
+      "collection_method": "ego-browser logged-in read-only note pages",
+      "access_scope": "public_logged_in_read_only",
+      "description": "Round 1 小红书 comments: 14 note entries, 9 with comments, 229 comments."
+    },
+    {
+      "id": "bili_videos",
+      "kind": "bilibili_videos",
+      "path": "/tmp/videos.json",
+      "required": true,
+      "captured_at": "2026-12-19T19:20:00+08:00",
+      "collection_method": "bilibili public wbi search API snapshot",
+      "access_scope": "public_anonymous",
+      "description": "12 B站 videos across 3 keywords."
+    },
+    {
+      "id": "bili_comments",
+      "kind": "bilibili_comments",
+      "path": "/tmp/comments.json",
+      "required": true,
+      "captured_at": "2026-12-19T19:20:00+08:00",
+      "collection_method": "bilibili public wbi comment API snapshot",
+      "access_scope": "public_anonymous",
+      "description": "621 B站 comments across 8 videos."
+    },
+    {
+      "id": "xhs_search_round2",
+      "kind": "xiaohongshu_search",
+      "path": "/tmp/xhs_search_round2.json",
+      "required": true,
+      "captured_at": "2026-12-22T11:02:00+08:00",
+      "collection_method": "ego-browser logged-in read-only search DOM (archived snapshot)",
+      "access_scope": "public_logged_in_read_only",
+      "description": "Round 2 小红书 search: 16 keyword groups, 407 cards, 389 unique note ids."
+    },
+    {
+      "id": "xhs_comments_round2",
+      "kind": "xiaohongshu_comments",
+      "path": "/tmp/xhs_comments_round2.json",
+      "required": true,
+      "captured_at": "2026-12-22T18:57:00+08:00",
+      "collection_method": "ego-browser logged-in read-only note pages",
+      "access_scope": "public_logged_in_read_only",
+      "description": "Round 2 小红书 comments: 16 note entries, 9 with comments, 95 comments."
+    }
+  ],
+  "report_archives": [
+    {
+      "id": "report_2026-12-19",
+      "path": "/Users/pengbin/.orca/bots/bot-3/reports/2026-12-19-xhs-painpoints-solutions.md",
+      "captured_at": "2026-12-19T19:20:00+08:00",
+      "access": "read_only_archive"
+    },
+    {
+      "id": "report_2026-12-23",
+      "path": "/Users/pengbin/.orca/bots/bot-3/reports/2026-12-23-xhs-commercial-opportunity-r3.md",
+      "captured_at": "2026-12-23T13:28:00+08:00",
+      "access": "read_only_archive"
+    }
+  ],
+  "r3_artifacts": {
+    "root": "/Users/pengbin/.orca/bots/bot-3/tasks/_stable/xhs-commercial-opportunity-r3",
+    "final_report": "final.md",
+    "index": "index.md",
+    "state": "state.yaml",
+    "slices": ["S01-market-products", "S02-paid-behavior", "S03-technical-data", "S04-challenge"]
+  },
+  "missing_data_policy": {
+    "missing_source": "record as missing source (no fabricated data), continue with available sources",
+    "unverifiable_claim": "mark UNKNOWN/insufficient; never turn into zero demand",
+    "mock_separation": "mock evidence is tagged mock=true and excluded from real-evidence gates in the trial report"
+  }
+}
+

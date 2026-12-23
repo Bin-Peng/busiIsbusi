@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ode://schemas/result.schema.json",
+  "title": "ODE Task Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "status",
+    "findings",
+    "evidence_ids",
+    "contradictions",
+    "gaps",
+    "proposed_next_tasks",
+    "usage",
+    "error"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 4 },
+    "status": { "type": "string", "enum": ["SUCCESS", "PARTIAL", "BLOCKED", "FAILED"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "claim"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["FACT", "INFERENCE", "UNKNOWN"] },
+          "claim": { "type": "string", "minLength": 2 },
+          "evidence_ids": { "type": "array", "items": { "type": "string" } },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "evidence_ids": { "type": "array", "items": { "type": "string" } },
+    "contradictions": { "type": "array", "items": { "type": "string" } },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "proposed_next_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "objective", "questions", "reason"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["collector", "analyst", "market_researcher", "technical_researcher", "independent_reviewer"]
+          },
+          "objective": { "type": "string", "minLength": 4 },
+          "questions": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+          "reason": { "type": "string", "minLength": 2 },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "allowed_sources": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "tokens": { "type": "integer", "minimum": 0 },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "wall_seconds": { "type": "number", "minimum": 0 }
+      }
+    },
+    "error": { "type": ["string", "null"] },
+    "verdict": { "type": "string", "enum": ["PASS", "CONDITIONAL", "VETO"] },
+    "review_notes": { "type": "array", "items": { "type": "string" } },
+    "hard_block": { "type": "boolean" },
+    "hard_block_reason": { "type": "string" },
+    "economics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "price": { "type": ["number", "null"] },
+        "variable_cost": { "type": ["number", "null"] },
+        "fixed_cost": { "type": ["number", "null"] },
+        "assumptions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence_records": {
+      "type": "array",
+      "items": { "$ref": "evidence.schema.json" }
+    }
+  }
+}
+

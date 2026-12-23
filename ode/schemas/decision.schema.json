@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ode://schemas/decision.schema.json",
+  "title": "ODE Decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision_id",
+    "run_id",
+    "candidate_id",
+    "stage_from",
+    "stage_to",
+    "action",
+    "reason",
+    "created_at"
+  ],
+  "properties": {
+    "decision_id": { "type": "string", "minLength": 4 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "stage_from": { "type": "string", "minLength": 1 },
+    "stage_to": { "type": "string", "minLength": 1 },
+    "action": {
+      "type": "string",
+      "enum": [
+        "DISPATCH",
+        "ROLLBACK",
+        "CHALLENGE",
+        "RETRY",
+        "REJECT",
+        "WAIT_APPROVAL",
+        "APPROVE",
+        "PAUSE",
+        "BLOCK",
+        "CLOSE",
+        "EVIDENCE"
+      ]
+    },
+    "reason": { "type": "string", "minLength": 2 },
+    "gap": { "type": "string" },
+    "expected_evidence": { "type": "string" },
+    "stop_condition": { "type": "string" },
+    "evidence_ids": { "type": "array", "items": { "type": "string" } },
+    "score": { "type": ["object", "null"] },
+    "report_hash": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "minLength": 10 }
+  }
+}
+

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Runtime workspaces contain imported snapshots with xsec_token query strings.
+# They are local-only and must not be pushed to GitHub.
+ode/workspace/
+

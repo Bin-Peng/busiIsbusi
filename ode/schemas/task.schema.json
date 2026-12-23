@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ode://schemas/task.schema.json",
+  "title": "ODE Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "run_id",
+    "candidate_id",
+    "role",
+    "objective",
+    "questions",
+    "evidence_refs",
+    "allowed_sources",
+    "constraints",
+    "expected_output_schema",
+    "parent_task_id",
+    "attempt",
+    "deadline",
+    "idempotency_key"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 4 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "role": {
+      "type": "string",
+      "enum": ["collector", "analyst", "market_researcher", "technical_researcher", "independent_reviewer"]
+    },
+    "objective": { "type": "string", "minLength": 4 },
+    "questions": { "type": "array", "items": { "type": "string", "minLength": 2 }, "minItems": 1 },
+    "evidence_refs": { "type": "array", "items": { "type": "string" } },
+    "allowed_sources": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "read_only": { "type": "boolean" },
+        "max_attempts": { "type": "integer", "minimum": 0 },
+        "timeout_seconds": { "type": "integer", "minimum": 1 },
+        "forbid_external_writes": { "type": "boolean" }
+      }
+    },
+    "expected_output_schema": { "type": "string", "const": "result.schema.json" },
+    "parent_task_id": { "type": ["string", "null"] },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "deadline": { "type": "string", "minLength": 10 },
+    "idempotency_key": { "type": "string", "minLength": 8 }
+  }
+}
+

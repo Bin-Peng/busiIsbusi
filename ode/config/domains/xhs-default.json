@@ -1,0 +1,57 @@
+{
+  "domain": "xhs-commercial-opportunity",
+  "title": "小红书运营与副业 · 商业机会发现",
+  "description": "Configurable topic domain for the first trial. Keywords map raw data to candidate opportunities; product-specific queries stay read-only.",
+  "keywords": [
+    {
+      "id": "K1",
+      "candidate_id": "C1",
+      "title": "关键词与搜索流量诊断",
+      "problem_summary": "用户选了很多关键词但只有少数词有搜索消耗/曝光，不知道如何诊断关键词布局与搜索流量来源。",
+      "keywords": ["关键词", "搜索流量", "搜索词", "聚光"],
+      "query_templates": [
+        "小红书 关键词 搜索流量 怎么诊断",
+        "聚光 搜索词 报表 导出 权限"
+      ]
+    },
+    {
+      "id": "K2",
+      "candidate_id": "C2",
+      "title": "带货佣金与收益诊断",
+      "problem_summary": "有播放/订单但看不懂佣金、双佣金、定向链接、合作码、提现延迟和跨系统归因口径。",
+      "keywords": ["佣金", "带货", "收益", "结算", "提现", "买手"],
+      "query_templates": [
+        "小红书 带货 佣金 不到账 怎么查",
+        "小红书 买手 结算 口径 差异"
+      ]
+    },
+    {
+      "id": "K3",
+      "candidate_id": "C3",
+      "title": "店铺履约与售后助手",
+      "problem_summary": "商家面对恶意退款、发货责任、退货举证和客服外包质量，缺少可负担的售后防损工具/服务。",
+      "keywords": ["发货", "售后", "退款", "履约", "退货"],
+      "query_templates": [
+        "小红书 小店 恶意退款 售后 举证",
+        "小红书 店铺 发货售后 API 服务商 资质"
+      ]
+    },
+    {
+      "id": "K4",
+      "candidate_id": "C4",
+      "title": "账号综合诊断（备选）",
+      "problem_summary": "新号起号难、曝光低、怀疑限流，不清楚该改内容还是弃号，需要账号级诊断与调整方案。",
+      "keywords": ["限流", "没流量", "没人看", "起号", "小眼睛", "不涨粉", "曝光"],
+      "query_templates": [
+        "小红书 账号 限流 诊断 看板",
+        "小红书 创作者 后台 数据 导出"
+      ]
+    }
+  ],
+  "negative_keywords": ["课程", "资料包", "免费领", "互赞", "互粉"],
+  "notes": [
+    "K1/K2/K3 are the three narrowed directions from the 2026-12-23 report; K4 is an alternate direction explicitly named in the workflow.",
+    "Keyword matching is only a discovery aid. It does not establish market share or paid demand."
+  ]
+}
+
